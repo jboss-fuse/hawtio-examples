@@ -20,13 +20,13 @@ In another terminal, attach a Jolokia agent to the running route and then open H
 
 ```console
 camel jolokia ContentBasedRouter
-camel hawtio --version=4.4.0.redhat-00027
+camel hawtio --version=4.5.0.redhat-00005
 ```
 
 You can also combine the two commands in a single one with `camel hawtio`:
 
 ```console
-camel hawtio --version=4.4.0.redhat-00027 ContentBasedRouter
+camel hawtio --version=4.5.0.redhat-00005 ContentBasedRouter
 ```
 
 Once the Hawtio console is open, go to `Connect` -> `Discover` tab. You will see the running route `ContentBasedRouter` is discovered.

@@ -6,6 +6,10 @@ const path = require('path')
 
 const outputPath = path.resolve(__dirname, 'build')
 
+// there's a problem with node_modules/@patternfly/react-icons/dist/esm/package.json which is almost empty
+// (a bug in Patternfly distro?)
+delete dependencies['@patternfly/react-icons']
+
 module.exports = (_, args) => {
   const isProduction = args.mode === 'production'
   return {
@@ -27,9 +31,9 @@ module.exports = (_, args) => {
             singleton: true,
             requiredVersion: dependencies['react-dom'],
           },
-          'react-router-dom': {
+          'react-router': {
             singleton: true,
-            requiredVersion: dependencies['react-router-dom'],
+            requiredVersion: dependencies['react-router'],
           },
           '@hawtio/react': {
             singleton: true,
@@ -73,14 +77,7 @@ module.exports = (_, args) => {
           test: /\.tsx?$/,
           exclude: /node_modules/,
           use: {
-            loader: 'swc-loader',
-            options: {
-              jsc: {
-                parser: {
-                  syntax: 'typescript',
-                },
-              },
-            },
+            loader: 'ts-loader'
           },
         },
         {
@@ -107,6 +104,15 @@ module.exports = (_, args) => {
       alias: {
         '@thumbmarkjs/thumbmarkjs': path.join(__dirname, './node_modules/@thumbmarkjs/thumbmarkjs/dist/thumbmark.esm.js'),
       },
+    },
+    optimization: {
+      runtimeChunk: false,
+      // new webpack plugin uses built-in minimizer and we have no reason to optimize htmls
+      // https://webpack.js.org/configuration/optimization/#optimizationminimizer
+      minimize: isProduction ? {
+        // this violates type checking, but works fine.
+        html: false
+      } : false,
     },
     ignoreWarnings: [
       // For suppressing sourcemap warnings coming from some dependencies

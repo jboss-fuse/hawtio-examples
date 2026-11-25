@@ -5,7 +5,7 @@
   <groupId>io.hawt.examples</groupId>
   <artifactId>hawtio-examples</artifactId>
   <packaging>pom</packaging>
-  <version>4.4.0-SNAPSHOT</version>
+  <version>4.5.0-SNAPSHOT</version>
   <name>Hawtio Examples</name>
   <description>Hawtio :: Examples</description>
 
@@ -21,24 +21,24 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-    <hawtio-version>4.4.0.redhat-00027</hawtio-version>
+    <hawtio-version>4.5.0.redhat-00005</hawtio-version>
 
     <!-- Versions for major components -->
     <!-- Jolokia -->
-    <jolokia-integration-version>0.9.0</jolokia-integration-version>
+    <jolokia-integration-version>0.9.0.redhat-00001</jolokia-integration-version>
     <!-- Quarkus -->
-    <quarkus-version>3.33.1.redhat-00006</quarkus-version>
-    <!-- Spring Boot 3 -->
-    <spring-boot-version>3.5.14</spring-boot-version>
+    <quarkus-version>3.40.1.redhat-00004</quarkus-version>
+    <!-- Spring Boot 4 -->
+    <spring-boot4-version>4.1.2</spring-boot4-version>
     <!-- Camel -->
     <!-- https://access.redhat.com/articles/7021827#headerCSB -->
-    <camel-spring-boot-version>4.18.1.redhat-00014</camel-spring-boot-version>
+    <camel-spring-boot-version>4.22.1.redhat-00016</camel-spring-boot-version>
     <!-- Jetty -->
-    <jetty12-version>12.1.8</jetty12-version>
+    <jetty12-version>12.1.14</jetty12-version>
 
     <!-- Other dependencies -->
-    <jackson-version>2.19.2</jackson-version>
-    <junit5-version>6.0.0</junit5-version>
+    <jackson-version>2.22.4</jackson-version>
+    <junit5-version>5.14.4</junit5-version>
     <servlet-api-version>5.0.0</servlet-api-version>
     <slf4j-version>2.0.11</slf4j-version>
 
@@ -47,29 +47,32 @@
     <yarn-version>v1.22.22</yarn-version>
 
     <!-- Maven plugins -->
-    <build-helper-maven-plugin-version>3.6.1</build-helper-maven-plugin-version>
-    <docker-plugin-version>0.48.1</docker-plugin-version>
-    <exec-maven-plugin-version>3.6.3</exec-maven-plugin-version>
-    <frontend-maven-plugin-version>2.0.0</frontend-maven-plugin-version>
+    <build-helper-maven-plugin-version>3.6.2</build-helper-maven-plugin-version>
+    <docker-plugin-version>0.49.0</docker-plugin-version>
+    <exec-maven-plugin-version>3.6.4</exec-maven-plugin-version>
+    <frontend-maven-plugin-version>2.0.2</frontend-maven-plugin-version>
     <maven-antrun-plugin-version>3.2.0</maven-antrun-plugin-version>
     <maven-clean-plugin-version>3.5.0</maven-clean-plugin-version>
     <maven-compiler-plugin-version>3.15.0</maven-compiler-plugin-version>
     <maven-dependency-plugin-version>3.10.0</maven-dependency-plugin-version>
-    <maven-failsafe-plugin-version>3.5.5</maven-failsafe-plugin-version>
+    <maven-failsafe-plugin-version>3.6.0</maven-failsafe-plugin-version>
     <maven-release-plugin-version>3.3.1</maven-release-plugin-version>
     <maven-resources-plugin-version>2.6</maven-resources-plugin-version>
-    <maven-surefire-plugin-version>3.5.5</maven-surefire-plugin-version>
+    <maven-surefire-plugin-version>3.6.1</maven-surefire-plugin-version>
     <maven-war-plugin-version>3.5.1</maven-war-plugin-version>
   </properties>
 
   <modules>
     <module>quarkus</module>
     <module>quarkus-keycloak</module>
+    <module>quarkus-observability</module>
     <module>sample-plugin</module>
     <module>springboot</module>
     <module>springboot-authentication</module>
     <module>springboot-keycloak</module>
     <module>springboot-log4j2</module>
+    <module>springboot-observability</module>
+    <module>springboot-oidc</module>
     <module>springboot-plugin</module>
     <module>springboot-security</module>
     <module>war-plugin</module>
